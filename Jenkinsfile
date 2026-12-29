@@ -12,7 +12,7 @@ pipeline {
         }
         stage ("Git Checkout") {
             steps {
-                git branch: 'main', url: 'https://github.com/CloudDevOpsHub/Starbucks-Application.git'
+                git branch: 'main', url: 'https://github.com/sagarpawar2827-hub/Starbucks-Application.git'
             }
         }
         stage("Install NPM Dependencies") {
@@ -29,8 +29,8 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker') {
-                        sh "docker tag starbucks vikas4cloud/starbucks:latest"
-                        sh "docker push vikas4cloud/starbucks:latest"
+                        sh "docker tag starbucks sagarpawar28/starbucks:latest"
+                        sh "docker push sagarpawar28/starbucks:latest"
                     }
                 }
             }
